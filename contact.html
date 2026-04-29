@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <style>
+  * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+  width: 100%;
+  background: #fff;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 45px;
+}
+
+.logo h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.logo h2 span {
+  color: #7ac943; 
+}
+
+
+.nav-menu {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-menu a:hover {
+  color: #7ac943;
+}
+
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+@media (max-width: 768px) {
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    right: -100%;
+    width: 220px;
+    height: auto;
+    background: #fff;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.4s ease;
+  }
+
+  .nav-menu a {
+    padding: 15px;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+ 
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(8px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-8px);
+  }
+}
+
+
+
+.hero {
+  height: 100vh;
+  background: url('water.jpg') no-repeat center/cover;
+  margin-top: 70px;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.5);
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.content h1 {
+  color: #fff;
+  font-size: 40px;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.contact-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  flex: 1 1 250px;
+  max-width: 300px;
+  text-align: center;
+}
+
+.contact-card h3 {
+  color:green;
+}
+
+
+.environment {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.environment h2 {
+  font-size: 28px;
+}
+
+button {
+  background: green;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+}
+
+footer {
+  background: black;
+  color: white;
+  padding: 40px 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: space-between;
+}
+
+.footer-box {
+  flex: 1 1 250px;
+}
+
+.footer-box ul {
+  list-style: none;
+}
+
+.footer-box ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+}
+
+
+@media (max-width: 768px) {
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    right: -100%;
+    width: 220px;
+    background: #fff;
+    flex-direction: column;
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-menu a {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .content h1 {
+    font-size: 26px;
+  }
+
+  .environment h2 {
+    font-size: 22px;
+  }
+
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+  
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+  <div class="nav-container">
+
+ 
+    <div class="logo">
+      <img src="logo.png" alt="Concept Box">
+      <h2><span>Concept</span> Box</h2>
+    </div>
+
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    
+    <nav class="nav-menu" id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  </div>
+  <script>
+  const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("nav-menu");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navMenu.classList.toggle("active");
+});
+</script>
+</header>
+<header class="hero">
+ <div class="overlay" >
+  <div class="content">
+  <h1>CONTACT US</h1>
+  </div>
+ </div>
+</header>
+<section class="contact-section" id="contact">
+ <div class="contact">
+ <h3 class="section-title">Get in Touch</h3>
+ <p>
+  We would love to hear from you. Use the form below to send us a message.
+ </p>
+ <div class="contact-card">
+  <i class="fas fa-location ">
+      </i>
+  <h3>
+  Location
+  </h3> 
+  <p>P.O.Box 122336 kampala Uganda 3rd Floor, Kamure House Plot 128 Old Kira Road, Bukoto. Kampala, Uganda</p>
+ </div>
+ <div class="contact-card">
+ <i class="fas fa-phone"></i>
+ <h3>phone</h3>
+ <p>+256 757209307 | +256 779902070</p>
+ </div>
+ <div class="contact-card">
+  <i class="fas fa-envelope"></i>
+  <h3>email</h3>
+  <p>info@conceptbox.co.ug</p>
+ </div>
+ </div>
+  
+</section>
+
+<br>
+<br>
+  <section class="environment">
+  <div>
+    <h2>
+      We conserve the Environment for the Future Generation
+    </h2>
+    <p>
+      We provide equipment and systems for monitoring the quality and quantity of surface and underground water in the region.
+    </p>
+    <button>
+      contact us
+    </button>
+    </div>
+  </section>
+<br>
+<br>
+ <footer>
+ <div class="container">
+ <div class="footer-box">
+  <h2>Concept <span style="color:rgb(80,238,185);">Box</span></h2>
+      <p>
+  Our team consists of experienced Hydrologists, Application and Database developers,
+   and network administrators. We use creative ideas and cutting-edge technologies.
+      </p>
+      <div class="socials">
+        <a href="">X</a>
+        <a href="">f</a>
+      </div>
+    </div>
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+    <li><a href="">Home</a></li>
+    <li><a href="">About Us</a></li>
+    <li><a href="">Services</a></li>
+    <li><a href="">Products</a></li>
+      </ul>
+    </div>
+    <div class="footer-box">
+   <h3>Contact Us</h3>
+  <p>3rd Floor, Kamure House Plot 128 Old Kira Road, Bukoto, Kampala, Uganda</p>
+  <p>+256 757209307</p>
+  <p>info@conceptbox.co.ug</p>
+    </div>
+
+  </div>
+  <hr>
+  <div class= "footer-bottom">
+  <p>© ConceptBox 2026 </p>
+  <p>All rights reserved</p>
+  </div>
+</footer>
+   
+</body>
+
+</html>
